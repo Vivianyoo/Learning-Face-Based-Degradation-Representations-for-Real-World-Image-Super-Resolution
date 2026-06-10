@@ -1,0 +1,39 @@
+`--------------------------------------------------------------------------------------`
+    Running Script for ReDegNet
+`--------------------------------------------------------------------------------------`
+
+# Training
+python redeg/train.py -opt options/train_redeg.yml
+
+
+# See the training results through tensorboard
+tensorboard --logdir tb_logger --port 7007
+
+
+# Testing
+cd CleanTest
+
+## For Original Model
+python test_restoration.py --framework ReDegNet --dataset_new testsets_mine --input_lowq_new LQ_GT --model_path ../experiments/weights/net_f2n_init.pth
+
+## For Fine-tuned Model
+python test_restoration.py --framework ReDegNet_Finetune --dataset_new testsets_mine --input_lowq_new LQ_GT --model_path ../saved_models/ReDegNet_Finetune/net_f2n_latest.pth
+
+
+`--------------------------------------------------------------------------------------`
+    Running Script for ReAttnDegNet
+
+`--------------------------------------------------------------------------------------`
+
+# Training
+python redeg/train.py -opt options/train_reattndeg.yml
+
+
+# See the training results through tensorboard
+tensorboard --logdir tb_logger --port 7007
+
+
+# Testing
+cd CleanTest
+python test_restoration.py --framework ReDegAttnNet --dataset_new testsets_mine --input_lowq_new LQ_GT --model_path ../saved_models/ReAttnDegNet_Finetune/net_f2n_latest.pth
+

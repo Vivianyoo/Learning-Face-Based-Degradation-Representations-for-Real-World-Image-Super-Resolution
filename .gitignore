@@ -1,0 +1,49 @@
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Environment
+.conda/
+venv/
+env/
+ENV/
+
+# IDE
+.idea/
+.vscode/
+
+# Dataset / test data
+TrainData/
+CleanTest/
+datasets/
+data/
+
+# Model weights / checkpoints
+saved_models/
+checkpoints/
+pretrained_models/
+*.pth
+*.pt
+*.ckpt
+*.pkl
+*.onnx
+
+# Experiment outputs
+experiments/*/models/
+experiments/*/training_states/
+experiments/*/visualization/
+experiments/*/results/
+results/
+logs/
+*.log
+
+# Cache
+.cache/
+*.tmp
+*.temp
+
+# System files
+.DS_Store
+Thumbs.db
